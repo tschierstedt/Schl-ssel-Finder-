@@ -34,13 +34,13 @@
       background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 90px;
     }
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid #1e293b;
       padding: 12px 16px;
@@ -70,22 +70,23 @@
     }
     .status-badge {
       font-size: 0.72rem;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-weight: 600;
       background: var(--surface);
       color: var(--text-muted);
       border: 1px solid #334155;
+      white-space: nowrap;
     }
     .status-badge.online {
       color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.4);
-      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.14);
     }
     .status-badge.local {
       color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.4);
-      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.14);
     }
     .search-wrap {
       max-width: 900px;
@@ -160,11 +161,18 @@
     }
     .meta-row {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 12px;
       color: var(--text-muted);
       font-size: 0.85rem;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
     .list {
       display: flex;
@@ -190,12 +198,12 @@
       border-left-color: var(--rechts-border);
     }
     .key-badge {
-      min-width: 62px;
+      min-width: 66px;
       text-align: center;
       padding: 8px 6px;
       border-radius: 10px;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       line-height: 1.1;
     }
     .card.links .key-badge {
@@ -249,7 +257,7 @@
       cursor: pointer;
       display: grid;
       place-items: center;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
     .icon-btn:hover {
       background: var(--surface-light);
@@ -278,6 +286,12 @@
       border-radius: 8px;
       font-size: 0.8rem;
       cursor: pointer;
+    }
+    .toolbar-btn.primary {
+      background: #10b981;
+      color: #052e16;
+      border-color: #10b981;
+      font-weight: 700;
     }
     .modal-backdrop {
       position: fixed;
@@ -350,7 +364,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 80px;
+      bottom: 84px;
       transform: translateX(-50%);
       background: #0f172a;
       border: 1px solid #334155;
@@ -360,9 +374,11 @@
       font-size: 0.85rem;
       z-index: 200;
       display: none;
+      max-width: 90vw;
+      text-align: center;
     }
     @media print {
-      header, .fab, .card-actions, .toolbar-btn { display: none !important; }
+      header, .fab, .card-actions, .toolbar-actions { display: none !important; }
       body { background: #fff; color: #000; }
       .card { border: 1px solid #ccc; page-break-inside: avoid; }
     }
@@ -375,7 +391,7 @@
         <img src="./icon-512.png" alt="Icon" />
         <h1>Schlüssel-Finder</h1>
       </div>
-      <div id="syncStatus" class="status-badge local">Offline / Lokal</div>
+      <div id="syncStatus" class="status-badge local">Lokal / Starte...</div>
     </div>
     <div class="search-wrap">
       <input id="searchInput" type="search" placeholder="Straße, Ort, Verwaltung oder Nr. suchen..." autocomplete="off" />
@@ -391,17 +407,17 @@
   <main>
     <div class="meta-row">
       <span id="countInfo">0 Schlüssel</span>
-      <div style="display:flex;gap:6px;">
-        <button class="toolbar-btn" id="syncBtn" title="Standard-Schlüssel in Firebase hochladen" style="display:none;">Erst-Import</button>
+      <div class="toolbar-actions">
+        <button class="toolbar-btn primary" id="syncBtn" title="Standard-Schlüssel in Firebase hochladen" style="display:none;">Erst-Import</button>
         <button class="toolbar-btn" id="exportBtn">Backup (JSON)</button>
         <button class="toolbar-btn" id="importBtn">Import</button>
-        <input type="file" id="importFile" accept=".json" style="display:none;" />
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none;" />
       </div>
     </div>
     <div id="keyList" class="list"></div>
   </main>
 
-  <button class="fab" id="addBtn">＋ Schlüssel</button>
+  <button class="fab" id="addBtn" type="button">＋ Schlüssel</button>
 
   <div id="modal" class="modal-backdrop">
     <div class="modal">
@@ -437,30 +453,11 @@
 
   <div id="toast" class="toast"></div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-    import {
-      getFirestore,
-      collection,
-      onSnapshot,
-      addDoc,
-      updateDoc,
-      deleteDoc,
-      doc,
-      enableIndexedDbPersistence
-    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDE8Suh1zx_0ElMXXQzIX4U8Dw-EP0gNtE",
-      authDomain: "schluessel-finder.firebaseapp.com",
-      projectId: "schluessel-finder",
-      storageBucket: "schluessel-finder.firebasestorage.app",
-      messagingSenderId: "735468758735",
-      appId: "1:735468758735:web:fa0daa2c2d1491be67f9ba"
-    };
-
-    const STORAGE_KEY = "schluessel_finder_data_v1";
-    const DEFAULT_KEYS = [
+  <!-- Haupt-Logik: Funktioniert sofort lokal, auch ohne Internet -->
+  <script>
+    window.STORAGE_KEY = "schluessel_finder_data_v2";
+    window.DEFAULT_KEYS = [
+      // ================= SCHRANK RECHTS =================
       { cabinet: "rechts", number: "1", admin: "B+B", object: "Schlüsseltresor" },
       { cabinet: "rechts", number: "2", admin: "B+B", object: "Schlüsseltresor" },
       { cabinet: "rechts", number: "3", admin: "B+B", object: "Berliner Str. 15, Uetersen - Haustür + Heizraum" },
@@ -525,4 +522,6 @@
       { cabinet: "rechts", number: "87", admin: "Vonovia", object: "Rissen" },
       { cabinet: "rechts", number: "89", admin: "Vonovia", object: "Fuhlsbüttler Str. 599, Hamburg" },
       { cabinet: "rechts", number: "91", admin: "Vonovia", object: "WEG Elmshorn Brahmsstr. / Beethovenstr. / Mozartstr." },
-      { cabinet: "rechts", number: "92", admin: "Stubenrauch", object: "Hain
+      { cabinet: "rechts", number: "92", admin: "Stubenrauch", object: "Hainholzer Damm 33, Elmshorn, Eingang" },
+      { cabinet: "rechts", number: "93", admin: "Stubenrauch", object: "Johannesstr. 35 + 35a, 25335 Elmshorn, Tiefgarage + Heizraum" },
+      {
