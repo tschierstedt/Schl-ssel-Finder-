@@ -1,9 +1,9 @@
-const CACHE_NAME = 'schluessel-finder-v1';
+const CACHE_NAME = 'schluessel-finder-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg'
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
