@@ -25,8 +25,6 @@
       --rechts-border: #10b981;
       --rechts-text: #6ee7b7;
       --accent: #38bdf8;
-      --danger: #ef4444;
-      --warning: #f59e0b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -40,7 +38,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(15, 23, 42, 0.94);
+      background: rgba(15, 23, 42, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid #1e293b;
       padding: 12px 16px;
@@ -53,21 +51,9 @@
       max-width: 900px;
       margin: 0 auto 10px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand img {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      object-fit: cover;
-    }
-    .brand h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 36px; height: 36px; border-radius: 9px; object-fit: cover; }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; }
     .status-badge {
       font-size: 0.72rem;
       padding: 4px 10px;
@@ -88,11 +74,7 @@
       border-color: rgba(245, 158, 11, 0.45);
       background: rgba(245, 158, 11, 0.14);
     }
-    .search-wrap {
-      max-width: 900px;
-      margin: 0 auto;
-      position: relative;
-    }
+    .search-wrap { max-width: 900px; margin: 0 auto; position: relative; }
     #searchInput {
       width: 100%;
       padding: 12px 42px 12px 16px;
@@ -139,26 +121,10 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .filter-btn.active {
-      background: #f8fafc;
-      color: #0f172a;
-      border-color: #f8fafc;
-    }
-    .filter-btn.active.links {
-      background: #6366f1;
-      color: #fff;
-      border-color: #6366f1;
-    }
-    .filter-btn.active.rechts {
-      background: #10b981;
-      color: #fff;
-      border-color: #10b981;
-    }
-    main {
-      max-width: 900px;
-      margin: 14px auto;
-      padding: 0 16px;
-    }
+    .filter-btn.active { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
+    .filter-btn.active.links { background: #6366f1; color: #fff; border-color: #6366f1; }
+    .filter-btn.active.rechts { background: #10b981; color: #fff; border-color: #10b981; }
+    main { max-width: 900px; margin: 14px auto; padding: 0 16px; }
     .meta-row {
       display: flex;
       flex-wrap: wrap;
@@ -169,16 +135,8 @@
       color: var(--text-muted);
       font-size: 0.85rem;
     }
-    .toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .list { display: flex; flex-direction: column; gap: 10px; }
     .card {
       background: var(--surface);
       border-radius: 14px;
@@ -191,12 +149,8 @@
       border-right: 1px solid #334155;
       border-bottom: 1px solid #334155;
     }
-    .card.links {
-      border-left-color: var(--links-border);
-    }
-    .card.rechts {
-      border-left-color: var(--rechts-border);
-    }
+    .card.links { border-left-color: var(--links-border); }
+    .card.rechts { border-left-color: var(--rechts-border); }
     .key-badge {
       min-width: 66px;
       text-align: center;
@@ -206,14 +160,8 @@
       font-size: 1.02rem;
       line-height: 1.1;
     }
-    .card.links .key-badge {
-      background: var(--links-bg);
-      color: var(--links-text);
-    }
-    .card.rechts .key-badge {
-      background: var(--rechts-bg);
-      color: var(--rechts-text);
-    }
+    .card.links .key-badge { background: var(--links-bg); color: var(--links-text); }
+    .card.rechts .key-badge { background: var(--rechts-bg); color: var(--rechts-text); }
     .key-badge small {
       display: block;
       font-size: 0.62rem;
@@ -222,31 +170,11 @@
       margin-top: 3px;
       opacity: 0.9;
     }
-    .card-body {
-      flex: 1;
-      min-width: 0;
-    }
-    .obj-title {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 3px;
-      word-break: break-word;
-    }
-    .obj-admin {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-    mark {
-      background: rgba(250, 204, 21, 0.35);
-      color: #fef08a;
-      padding: 0 2px;
-      border-radius: 3px;
-    }
-    .card-actions {
-      display: flex;
-      gap: 4px;
-    }
+    .card-body { flex: 1; min-width: 0; }
+    .obj-title { font-size: 0.98rem; font-weight: 600; color: var(--text); margin-bottom: 3px; word-break: break-word; }
+    .obj-admin { font-size: 0.82rem; color: var(--text-muted); }
+    mark { background: rgba(250, 204, 21, 0.35); color: #fef08a; padding: 0 2px; border-radius: 3px; }
+    .card-actions { display: flex; gap: 4px; }
     .icon-btn {
       background: transparent;
       border: 1px solid #334155;
@@ -259,10 +187,7 @@
       place-items: center;
       font-size: 0.95rem;
     }
-    .icon-btn:hover {
-      background: var(--surface-light);
-      color: var(--text);
-    }
+    .icon-btn:hover { background: var(--surface-light); color: var(--text); }
     .fab {
       position: fixed;
       right: 18px;
@@ -287,12 +212,7 @@
       font-size: 0.8rem;
       cursor: pointer;
     }
-    .toolbar-btn.primary {
-      background: #10b981;
-      color: #052e16;
-      border-color: #10b981;
-      font-weight: 700;
-    }
+    .toolbar-btn.primary { background: #10b981; color: #052e16; border-color: #10b981; font-weight: 700; }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -312,19 +232,9 @@
       max-width: 440px;
       padding: 20px;
     }
-    .modal h2 {
-      font-size: 1.15rem;
-      margin-bottom: 14px;
-    }
-    .field {
-      margin-bottom: 12px;
-    }
-    .field label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
+    .modal h2 { font-size: 1.15rem; margin-bottom: 14px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 4px; }
     .field input, .field select {
       width: 100%;
       padding: 10px 12px;
@@ -334,33 +244,11 @@
       color: var(--text);
       font-size: 0.95rem;
     }
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
-    }
-    .btn {
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-    .btn-secondary {
-      background: #334155;
-      color: var(--text);
-    }
-    .btn-primary {
-      background: #10b981;
-      color: #052e16;
-    }
-    .empty-state {
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--text-muted);
-    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .btn { padding: 10px 16px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+    .btn-secondary { background: #334155; color: var(--text); }
+    .btn-primary { background: #10b981; color: #052e16; }
+    .empty-state { text-align: center; padding: 40px 16px; color: var(--text-muted); }
     .toast {
       position: fixed;
       left: 50%;
@@ -391,16 +279,16 @@
         <img src="./icon-512.png" alt="Icon" />
         <h1>Schlüssel-Finder</h1>
       </div>
-      <div id="syncStatus" class="status-badge local">Lokal / Starte...</div>
+      <div id="syncStatus" class="status-badge local">Offline / Lokal</div>
     </div>
     <div class="search-wrap">
       <input id="searchInput" type="search" placeholder="Straße, Ort, Verwaltung oder Nr. suchen..." autocomplete="off" />
-      <button id="clearBtn" aria-label="Suche leeren">✕</button>
+      <button id="clearBtn" type="button" aria-label="Suche leeren">✕</button>
     </div>
     <div class="filter-bar">
-      <button class="filter-btn active" data-filter="alle">Alle</button>
-      <button class="filter-btn links" data-filter="links">Schrank Links</button>
-      <button class="filter-btn rechts" data-filter="rechts">Schrank Rechts</button>
+      <button type="button" class="filter-btn active" data-filter="alle">Alle</button>
+      <button type="button" class="filter-btn links" data-filter="links">Schrank Links</button>
+      <button type="button" class="filter-btn rechts" data-filter="rechts">Schrank Rechts</button>
     </div>
   </header>
 
@@ -408,9 +296,9 @@
     <div class="meta-row">
       <span id="countInfo">0 Schlüssel</span>
       <div class="toolbar-actions">
-        <button class="toolbar-btn primary" id="syncBtn" title="Standard-Schlüssel in Firebase hochladen" style="display:none;">Erst-Import</button>
-        <button class="toolbar-btn" id="exportBtn">Backup (JSON)</button>
-        <button class="toolbar-btn" id="importBtn">Import</button>
+        <button type="button" class="toolbar-btn primary" id="syncBtn" style="display:none;">Erst-Import</button>
+        <button type="button" class="toolbar-btn" id="exportBtn">Backup (JSON)</button>
+        <button type="button" class="toolbar-btn" id="importBtn">Import</button>
         <input type="file" id="importFile" accept=".json,application/json" style="display:none;" />
       </div>
     </div>
@@ -453,11 +341,10 @@
 
   <div id="toast" class="toast"></div>
 
-  <!-- Haupt-Logik: Funktioniert sofort lokal, auch ohne Internet -->
   <script>
-    window.STORAGE_KEY = "schluessel_finder_data_v2";
+    window.STORAGE_KEY = "schluessel_finder_data_v4";
     window.DEFAULT_KEYS = [
-      // ================= SCHRANK RECHTS =================
+      // SCHRANK RECHTS
       { cabinet: "rechts", number: "1", admin: "B+B", object: "Schlüsseltresor" },
       { cabinet: "rechts", number: "2", admin: "B+B", object: "Schlüsseltresor" },
       { cabinet: "rechts", number: "3", admin: "B+B", object: "Berliner Str. 15, Uetersen - Haustür + Heizraum" },
@@ -524,4 +411,10 @@
       { cabinet: "rechts", number: "91", admin: "Vonovia", object: "WEG Elmshorn Brahmsstr. / Beethovenstr. / Mozartstr." },
       { cabinet: "rechts", number: "92", admin: "Stubenrauch", object: "Hainholzer Damm 33, Elmshorn, Eingang" },
       { cabinet: "rechts", number: "93", admin: "Stubenrauch", object: "Johannesstr. 35 + 35a, 25335 Elmshorn, Tiefgarage + Heizraum" },
-      {
+      { cabinet: "rechts", number: "94", admin: "Stubenrauch", object: "Königstr. 36, 25335 Elmshorn, Diverse" },
+      { cabinet: "rechts", number: "95", admin: "Stubenrauch", object: "Hainholzer Damm 31, Elmshorn, Eingang, Heizraum, etc." },
+      { cabinet: "rechts", number: "97", admin: "Stubenrauch", object: "Langelohe 41, Elmshorn - Haustür + Heizraum" },
+      { cabinet: "rechts", number: "98", admin: "Stubenrauch", object: "Wilhelmstr. 43 + 43a Elmshorn - Haustür + Heizraum" },
+      { cabinet: "rechts", number: "99", admin: "Stubenrauch", object: "Hartkirchener Chaussee 7 + 7a, Halstenbek, Heizraum" },
+      { cabinet: "rechts", number: "101", admin: "Neue Lübecker", object: "Zentralschlüssel" },
+    
