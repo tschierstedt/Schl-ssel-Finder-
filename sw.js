@@ -1,4 +1,4 @@
-const CACHE_NAME = 'schluessel-finder-v5';
+const CACHE_NAME = 'schluessel-finder-v6';
 const ASSETS = [
   './',
   './index.html',
