@@ -24,6 +24,9 @@
       --rechts-bg: rgba(16, 185, 129, 0.16);
       --rechts-border: #10b981;
       --rechts-text: #6ee7b7;
+      --custom-bg: rgba(56, 189, 248, 0.16);
+      --custom-border: #38bdf8;
+      --custom-text: #7dd3fc;
       --accent: #38bdf8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,7 +35,7 @@
       background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 90px;
+      padding-bottom: 40px;
     }
     header {
       position: sticky;
@@ -135,7 +138,7 @@
       color: var(--text-muted);
       font-size: 0.85rem;
     }
-    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .list { display: flex; flex-direction: column; gap: 10px; }
     .card {
       background: var(--surface);
@@ -144,7 +147,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      border-left: 5px solid transparent;
+      border-left: 5px solid var(--custom-border);
       border-top: 1px solid #334155;
       border-right: 1px solid #334155;
       border-bottom: 1px solid #334155;
@@ -159,6 +162,8 @@
       font-weight: 800;
       font-size: 1.02rem;
       line-height: 1.1;
+      background: var(--custom-bg);
+      color: var(--custom-text);
     }
     .card.links .key-badge { background: var(--links-bg); color: var(--links-text); }
     .card.rechts .key-badge { background: var(--rechts-bg); color: var(--rechts-text); }
@@ -188,21 +193,6 @@
       font-size: 0.95rem;
     }
     .icon-btn:hover { background: var(--surface-light); color: var(--text); }
-    .fab {
-      position: fixed;
-      right: 18px;
-      bottom: 20px;
-      background: linear-gradient(135deg, #6366f1, #10b981);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 14px 20px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-      cursor: pointer;
-      z-index: 50;
-    }
     .toolbar-btn {
       background: var(--surface);
       border: 1px solid #334155;
@@ -213,6 +203,13 @@
       cursor: pointer;
     }
     .toolbar-btn.primary { background: #10b981; color: #052e16; border-color: #10b981; font-weight: 700; }
+    .toolbar-btn.add-top {
+      background: linear-gradient(135deg, #6366f1, #10b981);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      padding: 7px 13px;
+    }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -252,7 +249,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 84px;
+      bottom: 30px;
       transform: translateX(-50%);
       background: #0f172a;
       border: 1px solid #334155;
@@ -298,6 +295,7 @@
     <div class="meta-row">
       <span id="countInfo">Lade Schlüssel...</span>
       <div class="toolbar-actions">
+        <button type="button" class="toolbar-btn add-top" id="addBtn">＋ Schlüssel</button>
         <button type="button" class="toolbar-btn primary" id="syncBtn" style="display:none;">Erst-Import</button>
         <button type="button" class="toolbar-btn" id="exportBtn">Backup (JSON)</button>
         <button type="button" class="toolbar-btn" id="importBtn">Import</button>
@@ -305,10 +303,8 @@
       </div>
     </div>
     <div id="keyList" class="list"></div>
-    <footer>Version v7 · Falls Änderungen fehlen, Browser-Cache einmal leeren</footer>
+    <footer>Version v8 · Falls Änderungen fehlen, Browser-Cache einmal leeren</footer>
   </main>
-
-  <button class="fab" id="addBtn" type="button">＋ Schlüssel</button>
 
   <div id="modal" class="modal-backdrop">
     <div class="modal">
@@ -316,11 +312,16 @@
       <form id="keyForm">
         <input type="hidden" id="editId" />
         <div class="field">
-          <label for="cabinet">Schrank</label>
+          <label for="cabinet">Schrank / Ort</label>
           <select id="cabinet" required>
             <option value="links">Schrank Links</option>
             <option value="rechts">Schrank Rechts</option>
+            <option value="__custom__">Eigener Eintrag...</option>
           </select>
+        </div>
+        <div class="field" id="customCabinetWrap" style="display:none;">
+          <label for="customCabinet">Eigener Schrank / Ort</label>
+          <input id="customCabinet" type="text" placeholder="z. B. Tresor, Auto, Büro" />
         </div>
         <div class="field">
           <label for="number">Schlüsselnummer</label>
@@ -350,7 +351,7 @@
     };
 
     (function () {
-      var STORAGE_KEY = "schluessel_finder_data_v7";
+      var STORAGE_KEY = "schluessel_finder_data_v8";
       var DEFAULT_KEYS = [
         // SCHRANK RECHTS
         { cabinet: "rechts", number: "1", admin: "B+B", object: "Schlüsseltresor" },
@@ -509,7 +510,18 @@
       var syncBtn = document.getElementById("syncBtn");
       var modal = document.getElementById("modal");
       var keyForm = document.getElementById("keyForm");
+      var cabinetSelect = document.getElementById("cabinet");
+      var customCabinetWrap = document.getElementById("customCabinetWrap");
+      var customCabinetInput = document.getElementById("customCabinet");
       var toast = document.getElementById("toast");
+
+      function updateCustomCabinetVisibility() {
+        var isCustom = cabinetSelect.value === "__custom__";
+        customCabinetWrap.style.display = isCustom ? "block" : "none";
+        customCabinetInput.required = isCustom;
+        if (isCustom) customCabinetInput.focus();
+      }
+      cabinetSelect.addEventListener("change", updateCustomCabinetVisibility);
 
       window.showToast = function (msg) {
         toast.textContent = msg;
@@ -624,6 +636,8 @@
         document.getElementById("modalTitle").textContent = "Neuer Schlüssel";
         document.getElementById("editId").value = "";
         keyForm.reset();
+        customCabinetWrap.style.display = "none";
+        customCabinetInput.required = false;
         modal.classList.add("open");
       });
 
@@ -638,7 +652,14 @@
           if (!item) return;
           document.getElementById("modalTitle").textContent = "Schlüssel bearbeiten";
           document.getElementById("editId").value = item.id;
-          document.getElementById("cabinet").value = item.cabinet;
+          if (item.cabinet === "links" || item.cabinet === "rechts") {
+            cabinetSelect.value = item.cabinet;
+            customCabinetInput.value = "";
+          } else {
+            cabinetSelect.value = "__custom__";
+            customCabinetInput.value = item.cabinet || "";
+          }
+          updateCustomCabinetVisibility();
           document.getElementById("number").value = item.number;
           document.getElementById("admin").value = item.admin || "";
           document.getElementById("object").value = item.object || "";
@@ -666,8 +687,12 @@
       keyForm.addEventListener("submit", function (e) {
         e.preventDefault();
         var id = document.getElementById("editId").value;
+        var chosenCabinet = cabinetSelect.value === "__custom__"
+          ? customCabinetInput.value.trim()
+          : cabinetSelect.value;
+
         var payload = {
-          cabinet: document.getElementById("cabinet").value,
+          cabinet: chosenCabinet || "links",
           number: document.getElementById("number").value.trim(),
           admin: document.getElementById("admin").value.trim(),
           object: document.getElementById("object").value.trim()
@@ -732,7 +757,7 @@
             var cleaned = parsed.filter(function (k) { return k && (k.number || k.object || k.admin); }).map(function (k, idx) {
               return {
                 id: k.id || "local_imp_" + Date.now() + "_" + idx,
-                cabinet: k.cabinet === "rechts" ? "rechts" : "links",
+                cabinet: String(k.cabinet || "links"),
                 number: String(k.number || ""),
                 admin: String(k.admin || ""),
                 object: String(k.object || "")
@@ -768,7 +793,6 @@
         }
       });
 
-      // Sofort laden und anzeigen
       window.loadLocal();
       window.renderApp();
 
