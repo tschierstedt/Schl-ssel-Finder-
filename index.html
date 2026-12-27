@@ -305,7 +305,7 @@
       </div>
     </div>
     <div id="keyList" class="list"></div>
-    <footer>Version v5 · Falls Änderungen fehlen, Browser-Cache einmal leeren</footer>
+    <footer>Version v7 · Falls Änderungen fehlen, Browser-Cache einmal leeren</footer>
   </main>
 
   <button class="fab" id="addBtn" type="button">＋ Schlüssel</button>
@@ -345,8 +345,12 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    window.onerror = function (msg, url, line) {
+      alert("JS-Fehler Zeile " + line + ": " + msg);
+    };
+
     (function () {
-      var STORAGE_KEY = "schluessel_finder_data_v5";
+      var STORAGE_KEY = "schluessel_finder_data_v7";
       var DEFAULT_KEYS = [
         // SCHRANK RECHTS
         { cabinet: "rechts", number: "1", admin: "B+B", object: "Schlüsseltresor" },
@@ -418,5 +422,4 @@
         { cabinet: "rechts", number: "94", admin: "Stubenrauch", object: "Königstr. 36, 25335 Elmshorn, Diverse" },
         { cabinet: "rechts", number: "95", admin: "Stubenrauch", object: "Hainholzer Damm 31, Elmshorn, Eingang, Heizraum, etc." },
         { cabinet: "rechts", number: "97", admin: "Stubenrauch", object: "Langelohe 41, Elmshorn - Haustür + Heizraum" },
-        { cabinet: "rechts", number: "98", admin: "Stubenrauch", object: "Wilhelmstr. 43 + 43a Elmshorn - Haustür + Heizraum" },
-        { cabinet: 
+        { cabinet: "rechts", number: "
